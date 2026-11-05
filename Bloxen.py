@@ -31,3 +31,4 @@ async def on_ready():
 
 # This uses bot.run safely with your environment variable
 bot.run(os.getenv("DISCORD_TOKEN"))
+# wakeo was here!!
