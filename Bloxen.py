@@ -1,6 +1,18 @@
 import os
 import discord
 from discord.ext import commands
+import threading
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Bloxen is alive!"
+
+def run_flask():
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
 
 intents = discord.Intents.all()
 
@@ -35,4 +47,8 @@ async def on_member_join(member):
 #@bot.tree.command(name="hello", description="Says hello to you!")
 #async def hello(interaction: discord.Interaction):
 #    await interaction.response.send_message(f"Hello, {interaction.user.name}!")
+
+flask_thread = threading.Thread(target=run_flask)
+flask_thread.start()
+
 bot.run(os.getenv("DISCORD_TOKEN"))
