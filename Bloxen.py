@@ -1,22 +1,6 @@
 import os
 import discord
 from discord.ext import commands
-from flask import Flask
-from threading import Thread
-
-app = Flask('')
-
-@app.route('/')
-def home():
-    return "Bloxen is online!"
-
-def run():
-    # Bind explicitly to 0.0.0.0 and port 10000
-    app.run(host='0.0.0.0', port=10000)
-
-def keep_alive():
-    t = Thread(target=run)
-    t.start()
 
 intents = discord.Intents.all()
 
