@@ -35,7 +35,7 @@ async def on_ready():
 async def on_member_join(member):
     channel = member.guild.system_channel
     if channel is not None:
-        await channel.send(f"Welcome {member.mention}! We are beyond thrilled to have you join us today!! Grab a cozy spot, get comfortable, and make yourself completely at home!!! we hope you can enjoy our server and will check it often!")
+        await channel.send(f"Welcome {member.mention}! We are beyond and most sincerely thrilled to have you join us today!! Grab a cozy spot, get comfortable, and make yourself completely at home!!! we hope you can enjoy our server and will check it often!")
 
 
   # Example prefix command (!)
