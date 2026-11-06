@@ -44,9 +44,11 @@ async def on_member_join(member):
     #await ctx.send("Pong!")
 
   # Example slash command (/)
-#@bot.tree.command(name="hello", description="Says hello to you!")
-#async def hello(interaction: discord.Interaction):
-#    await interaction.response.send_message(f"Hello, {interaction.user.name}!")
+@bot.tree.command(name="help", description="tells you how to use bot!")
+async def help(interaction: discord.Interaction):
+    await interaction.response.send_message(f"how to use this channal, {interaction.user.name}!
+    ○ Go to server settings under the engagement tab, scroll down to system messages, and toggle all of them on. Then select your channel to have welcome messages displayed.
+    ○ (so far this is all)")
 
 flask_thread = threading.Thread(target=run_flask)
 flask_thread.start()
