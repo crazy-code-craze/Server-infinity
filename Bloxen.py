@@ -35,3 +35,4 @@ async def on_member_join(member):
 #@bot.tree.command(name="hello", description="Says hello to you!")
 #async def hello(interaction: discord.Interaction):
 #    await interaction.response.send_message(f"Hello, {interaction.user.name}!")
+bot.run(os.getenv("DISCORD_TOKEN"))
