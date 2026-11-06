@@ -58,9 +58,27 @@ async def help_command(interaction: discord.Interaction):
         "○ Go to server settings under the engagement tab, scroll down to system messages, and toggle all of them on. Then select your channel to have welcome messages displayed.\n"
         "○ (so far this is all)"
     )
-#@bot.tree.command(name="delete_messeges", description="delets a chosen number of messeges")
-#async def delete_messeges(interaction: discord.Interaction):
- #   await interaction.
+
+
+@bot.tree.command(name="delete_messages", description="deletes a chosen number of messages")
+async def delete_messages(interaction: discord.Interaction, amount: int):
+    if amount > 100:
+        await interaction.response.send_message("You can only delete up to 100 messages at a time.", ephemeral=True)
+        return
+    
+    await interaction.response.defer(ephemeral=True)
+
+    try:
+       
+        deleted = await interaction.channel.purge(limit=amount)
+      
+        await interaction.followup.send(f"Successfully deleted {len(deleted)} messages.")
+    except discord.Forbidden:
+       
+        await interaction.followup.send("I cannot delete messages here. Please make sure my bot role has 'Manage Messages' enabled!")
+    except Exception as e:
+        await interaction.followup.send(f"An error occurred: {e}")
+
 
 flask_thread = threading.Thread(target=run_flask)
 flask_thread.start()
