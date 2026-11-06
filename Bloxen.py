@@ -35,8 +35,10 @@ async def on_ready():
 async def on_member_join(member):
     channel = member.guild.system_channel
     if channel is not None:
-        await channel.send(f"Welcome {member.mention}! We are beyond and most sincerely thrilled to have you join us today!! Grab a cozy spot, get comfortable, and make yourself completely at home!!! we hope you can enjoy our server and will check it often!")
-
+        try:
+            await channel.send(f"Welcome {member.mention}! We are beyond and most sincerely thrilled to have you join us today!! Grab a cozy spot, get comfortable, and make yourself completely at home!!! we hope you can enjoy our server and will check it often!")
+        except Exception as e:
+            print(f"Could not send welcome message: {e}")
 
   # Example prefix command (!)
 #@bot.command(name="ping")
@@ -51,6 +53,7 @@ async def help_command(interaction: discord.Interaction):
         "○ Go to server settings under the engagement tab, scroll down to system messages, and toggle all of them on. Then select your channel to have welcome messages displayed.\n"
         "○ (so far this is all)"
     )
+
 
 flask_thread = threading.Thread(target=run_flask)
 flask_thread.start()
