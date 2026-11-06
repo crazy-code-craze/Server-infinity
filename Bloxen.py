@@ -3,6 +3,7 @@ import discord
 from discord.ext import commands
 import threading
 from flask import Flask
+import asyncio
 
 app = Flask(__name__)
 
@@ -36,7 +37,11 @@ async def on_member_join(member):
     channel = member.guild.system_channel
     if channel is not None:
         try:
-            await channel.send(f"Welcome {member.mention}! We are beyond and most sincerely thrilled to have you join us today!! Grab a cozy spot, get comfortable, and make yourself completely at home!!! we hope you can enjoy our server and will check it often!")
+            await asyncio.sleep(2)
+            await channel.send(f"Welcome {member.mention}! We are beyond and most sincerely thrilled to have you join us today!! Grab a cozy spot, get comfortable, and make yourself completely at home!!! we hope you can enjoy our server and will check it often!\n"
+                              "📌 Quick start tipps:\n"
+                              " ○ (no info yet)"
+                              )
         except Exception as e:
             print(f"Could not send welcome message: {e}")
 
