@@ -58,7 +58,9 @@ async def help_command(interaction: discord.Interaction):
         "○ Go to server settings under the engagement tab, scroll down to system messages, and toggle all of them on. Then select your channel to have welcome messages displayed.\n"
         "○ (so far this is all)"
     )
-
+#@bot.tree.command(name="delete_messeges", description="delets a chosen number of messeges")
+#async def delete_messeges(interaction: discord.Interaction):
+ #   await interaction.
 
 flask_thread = threading.Thread(target=run_flask)
 flask_thread.start()
