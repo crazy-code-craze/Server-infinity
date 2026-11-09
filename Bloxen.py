@@ -40,6 +40,7 @@ async def on_member_join(member):
             await asyncio.sleep(2)
             await channel.send(f"Welcome {member.mention}! We are beyond and most sincerely thrilled to have you join us today!! Grab a cozy spot, get comfortable, and make yourself completely at home!!! we hope you can enjoy our server and will check it often!\n"
                               "📌 Quick start tipps:\n"
+                              " ○ If you have the team captain or admin role, you can type /wipe to delete a chosen number of messages\n"
                               " ○ (no info yet)"
                               )
         except Exception as e:
@@ -56,6 +57,7 @@ async def help_command(interaction: discord.Interaction):
     await interaction.response.send_message(
         f"How to use this channel, {interaction.user.name}!\n"
         "○ Go to server settings under the engagement tab, scroll down to system messages, and toggle all of them on. Then select your channel to have welcome messages displayed.\n"
+        "○ If you have the team captain or admin role, you can type /wipe to delete a chosen number of messages\n"
         "○ (so far this is all)"
     )
 
