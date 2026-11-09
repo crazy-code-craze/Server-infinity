@@ -60,7 +60,7 @@ async def help_command(interaction: discord.Interaction):
     )
 
 
-@bot.tree.command(name="delete_messages", description="deletes a chosen number of messages")
+@bot.tree.command(name="wipe", description="deletes a chosen number of messages")
 async def delete_messages(interaction: discord.Interaction, amount: int):
     if amount > 100:
         await interaction.response.send_message("You can only delete up to 100 messages at a time.", ephemeral=True)
