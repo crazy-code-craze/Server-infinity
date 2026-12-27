@@ -39,8 +39,7 @@ async def on_member_join(member):
         try:
             await asyncio.sleep(2)
             await channel.send(f"Welcome {member.mention}! We are beyond and most sincerely thrilled to have you join us today!! Grab a cozy spot, get comfortable, and make yourself completely at home!!! we hope you can enjoy our server and will check it often!\n"
-                              "📌 Quick start tipps:\n"
-                              " ○ If you have the team captain or admin role, you can type /wipe to delete a chosen number of messages\n"
+                              "📌 Quick start tips:\n"
                               " ○ (no info yet)"
                               )
         except Exception as e:
@@ -62,24 +61,24 @@ async def help_command(interaction: discord.Interaction):
     )
 
 
-@bot.tree.command(name="wipe", description="deletes a chosen number of messages")
-async def delete_messages(interaction: discord.Interaction, amount: int):
-    if amount > 100:
-        await interaction.response.send_message("You can only delete up to 100 messages at a time.", ephemeral=True)
-        return
+# @bot.tree.command(name="wipe", description="deletes a chosen number of messages")
+# async def delete_messages(interaction: discord.Interaction, amount: int):
+#     if amount > 100:
+#         await interaction.response.send_message("You can only delete up to 100 messages at a time.", ephemeral=True)
+#         return
     
-    await interaction.response.defer(ephemeral=True)
+#     await interaction.response.defer(ephemeral=True)
 
-    try:
+#     try:
        
-        deleted = await interaction.channel.purge(limit=amount)
+#         deleted = await interaction.channel.purge(limit=amount)
       
-        await interaction.followup.send(f"Successfully deleted {len(deleted)} messages.")
-    except discord.Forbidden:
+#         await interaction.followup.send(f"Successfully deleted {len(deleted)} messages.")
+#     except discord.Forbidden:
        
-        await interaction.followup.send("I cannot delete messages here. Please make sure my bot role has 'Manage Messages' enabled!")
-    except Exception as e:
-        await interaction.followup.send(f"An error occurred: {e}")
+#         await interaction.followup.send("I cannot delete messages here. Please make sure my bot role has 'Manage Messages' enabled!")
+#     except Exception as e:
+#         await interaction.followup.send(f"An error occurred: {e}")
 
 
 flask_thread = threading.Thread(target=run_flask)
