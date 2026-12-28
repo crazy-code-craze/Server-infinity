@@ -40,7 +40,8 @@ async def on_member_join(member):
             await asyncio.sleep(2)
             await channel.send(f"Welcome {member.mention}! We are beyond and most sincerely thrilled to have you join us today!! Grab a cozy spot, get comfortable, and make yourself completely at home!!! we hope you can enjoy our server and will check it often!\n"
                               "📌 Quick start tips:\n"
-                              " ○ (no info yet)"
+                              " ○     remember to check out #rules and #info channals"\n
+                              " ○     (the rest is comeing soon)"
                               )
         except Exception as e:
             print(f"Could not send welcome message: {e}")
