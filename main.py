@@ -54,10 +54,10 @@ async def on_member_join(member):
 @bot.tree.command(name="help", description="tells you how to use bot!")
 async def help_command(interaction: discord.Interaction):
     await interaction.response.send_message(
-        f"How to use this channel, {interaction.user.name}!\n"
-        "○ Go to server settings under the engagement tab, scroll down to system messages, and toggle all of them on. Then select your channel to have welcome messages displayed.\n"
-        "○ If you have the team captain or admin role, you can type /wipe to delete a chosen number of messages\n"
-        "○ (so far this is all)"
+        f"How to use this bot, {interaction.user.name}!\n"
+        "○ no info yet. \n"
+        "○ no info yet"
+
     )
 
 
