@@ -4,6 +4,7 @@ from discord.ext import commands
 import threading
 from flask import Flask
 import asyncio
+from database import database
 
 app = Flask(__name__)
 
