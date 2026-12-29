@@ -23,6 +23,8 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 
 @bot.event
 async def on_ready():
+    await database.connect()
+    print("Neon database connected!")
     print(f"Logged in as {bot.user}")
     
     # Optional: Sync slash commands globally so '/' commands show up in Discord
