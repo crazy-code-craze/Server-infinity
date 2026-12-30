@@ -10,7 +10,7 @@ app = Flask(__name__)
 
 @app.route('/')
 def home():
-    return "Bloxen is alive!"
+    return "server-infinity is alive!"
 
 def run_flask():
     port = int(os.environ.get("PORT", 10000))
@@ -89,7 +89,7 @@ async def help_command(interaction: discord.Interaction):
 #         await interaction.followup.send(f"An error occurred: {e}")
 
 
-flask_thread = threading.Thread(target=run_flask)
+flask_thread = threading.Thread(target=run_flask, daemon=True)
 flask_thread.start()
 
 bot.run(os.getenv("DISCORD_TOKEN"))
