@@ -63,8 +63,7 @@ async def on_member_join(member):
 async def help_command(interaction: discord.Interaction):
     await interaction.response.send_message(
         f"How to use this bot, {interaction.user.name}!\n"
-        "○ no info yet. \n"
-        "○ no info yet"
+        "○ no info yet. "
 
     )
 
