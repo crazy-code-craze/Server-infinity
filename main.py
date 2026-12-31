@@ -49,7 +49,8 @@ async def on_member_join(member):
                               "     ○ chat about anything in #off-topic!\n"
                               "     ○ any random conversation about games can be done in #general\n"
                               "     ○ #games-launching is for launching discords activities!\n"
-                              "     ○ the lounge is for hanging out. you can chat about anything and stream anything!!"
+                              "     ○ the lounge is for hanging out. you can chat about anything and stream anything!!\n"
+                              "     ○ I recomend muting #giff-spam"
                               )
         except Exception as e:
             print(f"Could not send welcome message: {e}")
