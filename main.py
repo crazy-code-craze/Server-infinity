@@ -245,7 +245,7 @@ async def help_command(interaction: discord.Interaction):
 # --------------------------------------------------
 
 @bot.tree.command(
-    name="set birthday",
+    name="set-birthday",
     description="Set your birthday so Server-Infinity can celebrate it!"
 )
 @app_commands.describe(
